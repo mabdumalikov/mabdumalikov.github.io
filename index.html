@@ -75,7 +75,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
       <div class="cta"><a class="mag gold" href="#work">See my work</a><a class="mag line" href="https://t.me/mabdumalikov">Message me on Telegram</a></div>
     </div>
     <div class="art">
-      <svg id="graph" role="img" aria-label="Interactive graph of a parabola and a padlock that links to my cybersecurity studies" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+      <svg id="graph" role="img" aria-label="Interactive graph of a parabola and a padlock that links to my cybersecurity project" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfb0"/><stop offset="1" stop-color="#c9a052"/></linearGradient>
         <clipPath id="plot"><rect x="40" y="40" width="300" height="345"/></clipPath></defs>
         <text id="fx" x="40" y="26" fill="#8a6420" font-family="Fraunces" font-size="24">y = x²</text>
@@ -86,7 +86,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
         <line id="drop" stroke="#c9503c" stroke-dasharray="4 5" stroke-width="1.5"/>
         <circle id="vtx" r="8" fill="#c9503c"/>
         <text id="vlab" fill="#201b13cc" font-family="Manrope" font-size="14" text-anchor="middle">minimum (0, 0)</text>
-        <a href="#newuu" aria-label="Go to my cybersecurity studies"><g id="lock" transform="translate(372 140) scale(.85)">
+        <a href="#password-checker" aria-label="Go to my cybersecurity project"><g id="lock" transform="translate(372 140) scale(.85)">
           <path id="shackle" d="M38 62V38a42 42 0 0 1 84 0v24" fill="none" stroke="#3a3328" stroke-width="12" stroke-linecap="round"/>
           <rect x="10" y="60" width="140" height="112" rx="18" fill="url(#gg)"/>
           <circle cx="80" cy="104" r="14" fill="#201b13"/>
@@ -94,7 +94,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
           <text id="locklab" x="80" y="200" text-anchor="middle" fill="#201b13cc" font-family="Manrope" font-size="16">secure by design</text>
         </g></a>
       </svg>
-      <div class="hint">Move your cursor over the graph to move the minimum. Click the lock to see my cybersecurity studies.</div>
+      <div class="hint">Move your cursor over the graph to move the minimum. Click the lock to see my cybersecurity project.</div>
     </div>
   </div>
 </header>
@@ -226,13 +226,13 @@ footer{position:relative;z-index:1;padding:28px 0 44px;color:var(--mute);font-si
 <script>
 {
 const jobs=[
- {org:"Cybersecurity project",t:"Password Strength Checker",d:"A private password checker inside Telegram, in Uzbek, Russian and English. It rates a password on the user's own device and suggests stronger versions people can remember.",l:["Checks known leaks without revealing the password","Recognizes Uzbek names, cities and dates","Built with the help of AI tools"],tags:["JavaScript","Telegram","Cloudflare"],links:[["Try it","https://t.me/passwordcheckpro_bot"],["View code","https://github.com/mabdumalikov/password-strength-checker"]]},
+ {id:"password-checker",org:"Cybersecurity project",t:"Password Strength Checker",d:"A private password checker inside Telegram, in Uzbek, Russian and English. It rates a password on the user's own device and suggests stronger versions people can remember.",l:["Checks known leaks without revealing the password","Recognizes Uzbek names, cities and dates","Built with the help of AI tools"],tags:["JavaScript","Telegram","Cloudflare"],links:[["Try it","https://t.me/passwordcheckpro_bot"],["View code","https://github.com/mabdumalikov/password-strength-checker"]]},
  {org:"Satashkent",t:"SAT math teacher",d:"I teach SAT math concepts and test strategy, and help each student find and fix their weak spots.",l:["Explaining hard topics in simple steps","Building problem-solving strategies","Making SAT practice materials in LaTeX"]},
  {org:"Education project",t:"SAT practice materials in LaTeX",d:"Professionally typeset SAT practice tests and exercises. I worked as a LaTeX developer and former team lead.",l:["Writing and formatting SAT questions","Reusable question templates","Math expressions and diagrams"],tags:["LaTeX","Overleaf"]},
  {org:"Personal project",t:"Mustafo Chat+",d:"An AI chatbot I'm building to learn how conversational apps work, with its own frontend and backend and a possible Telegram bot.",l:["Custom chat interface","AI responses through an API","Learning project, in progress"],tags:["Python"]},
  {org:"Lucid Vision",t:"IELTS mentor",d:"For about two months I mentored students preparing for IELTS and helped them build their English skills.",l:["One-on-one mentoring sessions","Exam skills and practice"]}
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job tilt"><div class="org">${j.org}</div><h3>${j.t}</h3><p>${j.d}</p><ul>${j.l.map(x=>`<li>${x}</li>`).join('')}</ul>${j.tags?`<div class="tags">${j.tags.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${j.links?`<p class="go">${j.links.map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x} ↗</a>`).join('')}</p>`:''}</article>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job tilt"${j.id?` id="${j.id}"`:''}><div class="org">${j.org}</div><h3>${j.t}</h3><p>${j.d}</p><ul>${j.l.map(x=>`<li>${x}</li>`).join('')}</ul>${j.tags?`<div class="tags">${j.tags.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${j.links?`<p class="go">${j.links.map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x} ↗</a>`).join('')}</p>`:''}</article>`).join('');
 const skills=["C++","Algorithmic problem solving","Python","LaTeX","Overleaf","Cybersecurity","SAT mathematics","Teaching","Content development","Public speaking","Critical thinking","Teamwork","English (IELTS 7.5)"];
 document.getElementById('skills').innerHTML=skills.map(s=>`<span>${s}</span>`).join('');
 
@@ -298,7 +298,7 @@ function graphLoop(){
 }
 function lockLoop(){
   const lr=lock.getBoundingClientRect(),near=Math.hypot(mx-(lr.left+lr.width/2),my-(lr.top+lr.height/2))<lr.width*0.95;
-  if(near!==open){open=near;shackle.style.transformOrigin='122px 62px';shackle.style.transform=open?'translateY(-22px) rotate(-8deg)':'';locklab.textContent=open?'click to see my major':'secure by design'}
+  if(near!==open){open=near;shackle.style.transformOrigin='122px 62px';shackle.style.transform=open?'translateY(-22px) rotate(-8deg)':'';locklab.textContent=open?'click to see my project':'secure by design'}
 }
 
 /* dot field that moves away from the cursor */
