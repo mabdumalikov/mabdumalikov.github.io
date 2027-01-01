@@ -129,17 +129,25 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 
 <style>
 #work{background:linear-gradient(180deg,var(--deep),var(--em) 40%,var(--deep))}
-.workhead{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
 .workhead .lead{margin:0}
-.flow{display:flex;gap:10px}
-.flow button{width:46px;height:46px;border-radius:50%;border:1.5px solid #b8892e99;background:#fffdf7;color:var(--gold2);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
-.flow button:hover{background:var(--gold);color:#fff}
-.jobs{position:relative;display:flex;gap:20px;margin:-20px calc(-1*clamp(16px,4vw,40px)) -70px;padding:52px clamp(16px,4vw,40px) 70px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 28px calc(100% - 28px),#0000);mask:linear-gradient(90deg,#0000,#000 28px calc(100% - 28px),#0000)}
+.stage{position:relative;z-index:1;max-width:1600px;margin:0 auto}
+.stage::before{content:"";position:absolute;left:50%;top:46%;width:min(900px,100%);height:86%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#e9c46a59,#e9c46a1f 60%,#e9c46a00);pointer-events:none}
+.jobs{position:relative;display:flex;gap:26px;padding:44px 0 76px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .jobs::-webkit-scrollbar{display:none}
-.jobs.unlock,.jobs.still{-webkit-mask:none;mask:none}
-.job{flex:0 0 min(380px,84vw);padding:28px}
+.jobs.still{padding-inline:clamp(16px,4vw,40px)}
+.slot{--near:0;--d:0;position:relative;flex:0 0 min(390px,82vw);display:flex;will-change:transform}
+.slot::after{content:"";position:absolute;left:6%;right:6%;bottom:-44px;height:34px;border-radius:50%;background:radial-gradient(closest-side,#5a3f1052,#5a3f1000);opacity:calc(.35 + .65*var(--near))}
+.job{width:100%;display:flex;flex-direction:column;overflow:clip;border-radius:26px;background:linear-gradient(170deg,#fffefb,#fbf4e4);border-color:#b8892e40;box-shadow:0 18px 44px #6b4a1226}
+.slot::before{content:"";position:absolute;z-index:2;inset:0;border-radius:26px;border:2px solid var(--gold);opacity:var(--near);pointer-events:none}
+.cover{position:relative;height:156px;flex:none;overflow:clip;background:radial-gradient(130% 120% at 22% 0,var(--c1),var(--c2) 72%)}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff38 1.2px,#0000 1.6px) 0 0/18px 18px;-webkit-mask:linear-gradient(115deg,#000,#0000 62%);mask:linear-gradient(115deg,#000,#0000 62%)}
+.cover::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,#fff0 44%,#ffffff47 50%,#fff0 56%);transform:translateX(calc(var(--d)*46%))}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateX(calc(var(--d)*-44px)) scale(calc(.84 + .2*var(--near)));animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -6px;rotate:-2deg}}
+.info{display:flex;flex-direction:column;flex:1;padding:20px 26px 24px}
+.info>p:not(.go){margin:0;font-size:15.5px;line-height:1.55}
 .job .org{color:var(--rose);font-weight:700;font-size:14px;margin-bottom:8px}
-.job h3{margin-bottom:12px;font-size:24px}
+.job h3{margin-bottom:10px;font-size:25px;font-weight:700}
 .job p{color:#201b13dd}
 .job ul{margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
 .job li{margin-bottom:4px}
@@ -148,23 +156,36 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .tags span:hover{background:var(--gold);color:#fff;transform:translateY(-2px)}
 .job{transition:transform .2s ease-out,border-color .3s,opacity .4s,scale .4s,box-shadow .4s}
 .jobs.unlock .job{opacity:.3}
-.jobs.unlock .lit{opacity:1;scale:1.03;z-index:2;border-color:var(--gold);background:#f8e9c4;box-shadow:0 0 0 3px var(--gold),0 18px 60px #b8892e80;animation:glow 1.5s ease-in-out}
+.jobs.unlock .lit{opacity:1;scale:1.03;z-index:2;border-color:var(--gold);background:#f8e9c4;box-shadow:0 0 0 3px var(--gold),0 18px 60px #b8892e80;animation:unlocked 1.5s ease-in-out}
 .lit::before{content:"🔓 Unlocked";position:absolute;z-index:3;top:0;right:0;padding:4px 16px;border-radius:0 0 0 14px;background:var(--gold);color:#fff;font-weight:700;font-size:14px;line-height:24px}
-@keyframes glow{50%{box-shadow:0 0 0 7px #b8892e88,0 18px 80px #b8892ecc}}
+@keyframes unlocked{50%{box-shadow:0 0 0 7px #b8892e88,0 18px 80px #b8892ecc}}
 @media(prefers-reduced-motion:reduce){.jobs.unlock .lit{animation:none;scale:none}}
-.job .go{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 0}
-.job .go a{color:var(--gold2);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.job .go{display:flex;flex-wrap:wrap;gap:10px;margin:auto 0 0;padding-top:18px}
+.job .go a{min-height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;text-decoration:none;background:linear-gradient(135deg,#f3dfa8,#d4a84c);color:#2a1d05;transition:box-shadow .2s,transform .2s}
+.job .go a+a{background:none;box-shadow:inset 0 0 0 1.5px #b8892e99;color:var(--gold2)}
+.job .go a:hover{transform:translateY(-2px);box-shadow:0 8px 20px #b8892e66}
+.flow{position:relative;display:flex;align-items:center;justify-content:center;gap:18px}
+.flow button{width:50px;height:50px;border-radius:50%;border:1.5px solid #b8892e99;background:#fffdf7;color:var(--gold2);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.flow button:hover{background:var(--gold);color:#fff}
+.pips{display:flex;gap:8px}
+.pips i{width:8px;height:8px;border-radius:9px;background:#b8892e4d;transition:width .3s,background .3s}
+.pips i.on{width:28px;background:var(--gold)}
 </style>
-<section id="work"><div class="wrap">
-  <div class="workhead">
-    <div><h2>Work and projects</h2>
-    <p class="lead">Teaching, building learning materials and writing code.</p></div>
-    <div class="flow">
-      <button type="button" id="jobs-prev" aria-label="Previous card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button type="button" id="jobs-next" aria-label="Next card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div>
-  </div>
+<section id="work"><div class="wrap workhead">
+  <h2>Work and projects</h2>
+  <p class="lead">Teaching, building learning materials and writing code.</p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".45" stop-color="#ecc057"/><stop offset="1" stop-color="#c08a26"/></linearGradient>
+  <linearGradient id="gIvory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2e2bd"/></linearGradient>
+</defs></svg>
+<div class="stage">
   <div class="jobs" id="jobs"></div>
+  <div class="flow">
+    <button type="button" id="jobs-prev" aria-label="Previous card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <div class="pips" id="pips" aria-hidden="true"></div>
+    <button type="button" id="jobs-next" aria-label="Next card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
 </div></section>
 
 <style>
@@ -251,7 +272,20 @@ const jobs=[
  {org:"Education project",t:"SAT practice materials in LaTeX",d:"Professionally typeset SAT practice tests and exercises. I worked as a LaTeX developer and former team lead.",l:["Writing and formatting SAT questions","Reusable question templates","Math expressions and diagrams"],tags:["LaTeX","Overleaf"]},
  {org:"Lucid Vision",t:"IELTS mentor",d:"For about two months I mentored students preparing for IELTS and helped them build their English skills.",l:["One-on-one mentoring sessions","Exam skills and practice"]}
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job tilt"${j.id?` id="${j.id}"`:''}><div class="org">${j.org}</div><h3>${j.t}</h3><p>${j.d}</p><ul>${j.l.map(x=>`<li>${x}</li>`).join('')}</ul>${j.tags?`<div class="tags">${j.tags.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${j.links?`<p class="go">${j.links.map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x} ↗</a>`).join('')}</p>`:''}</article>`).join('');
+/* 3D pictures: each shape is stacked in a dark colour behind its bright face, so it looks thick */
+const thick=(shape,side,n=11)=>Array.from({length:n},(_,i)=>`<g transform="translate(${(n-i)*.7} ${(n-i)*.9})" fill="${side}" stroke="${side}">${shape('inherit')}</g>`).join('');
+const solid=(shape,side,face)=>thick(shape,side)+shape(face);
+const line=(d,w)=>c=>`<path d="${d}" style="fill:none;stroke:${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const fill=d=>c=>`<path d="${d}" style="fill:${c};stroke:none"/>`;
+const gold='url(#gGold)',ivory='url(#gIvory)';
+const art=[
+ {c:['#3d62a8','#101d3a'],g:solid(line('M78 62V46a22 22 0 0 1 44 0v16','12'),'#7d5713','#f3d68a')+solid(fill('M70 60h60a11 11 0 0 1 11 11v34a11 11 0 0 1-11 11H70a11 11 0 0 1-11-11V71a11 11 0 0 1 11-11z'),'#7d5713',gold)+'<circle cx="100" cy="83" r="7.5" fill="#3a2706"/><path d="M100 86v14" stroke="#3a2706" stroke-width="6.5" stroke-linecap="round"/>'},
+ {c:['#4a3c1e','#0f0d0a'],g:solid(fill('M100 17a48 48 0 1 0 0 96a48 48 0 1 0 0-96z'),'#7d5713',gold)+'<circle cx="100" cy="65" r="40" fill="none" stroke="#8a6420" stroke-width="2" opacity=".6"/><g fill="none" stroke="#2a1d05" stroke-width="10" stroke-linecap="round"><circle cx="100" cy="65" r="15"/><path d="M115 65V39M85 65v26"/></g>'},
+ {c:['#ea7a5f','#8c2a1d'],g:'<path d="M38 104h128M100 14v104" stroke="#ffffff73" stroke-width="2.5" stroke-linecap="round"/>'+solid(line('M56 22Q100 176 144 22','11'),'#6d1d12',ivory)+'<circle cx="100" cy="99" r="10" fill="url(#gGold)" stroke="#6d1d12" stroke-width="2.5"/>'},
+ {c:['#f3d68a','#a8751d'],g:solid(line('M130 38V26H70l33 39-33 39h60V92','13'),'#6b4a12',ivory)},
+ {c:['#3f9a8b','#0e3b35'],g:solid(fill('M104 50h48a11 11 0 0 1 11 11v28a11 11 0 0 1-11 11h-4v13l-15-13h-29a11 11 0 0 1-11-11V61a11 11 0 0 1 11-11z'),'#7d5713',gold)+solid(fill('M47 18h60a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12H74L58 89V74H47a12 12 0 0 1-12-12V30a12 12 0 0 1 12-12z'),'#0a2a26',ivory)+'<text x="77" y="56" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="#0e3b35">Aa</text>'}
+];
+document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<div class="slot"><article class="job tilt"${j.id?` id="${j.id}"`:''}><div class="cover" style="--c1:${art[i].c[0]};--c2:${art[i].c[1]}"><svg viewBox="0 0 200 130" aria-hidden="true"><g>${art[i].g}</g></svg></div><div class="info"><div class="org">${j.org}</div><h3>${j.t}</h3><p>${j.d}</p><ul>${j.l.map(x=>`<li>${x}</li>`).join('')}</ul>${j.tags?`<div class="tags">${j.tags.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${j.links?`<p class="go">${j.links.map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x} ↗</a>`).join('')}</p>`:''}</div></article></div>`).join('');
 const skills=["C++","Algorithmic problem solving","Python","LaTeX","Overleaf","Cybersecurity","SAT mathematics","Teaching","Content development","Public speaking","Critical thinking","Teamwork","English (IELTS 7.5)"];
 document.getElementById('skills').innerHTML=skills.map(s=>`<span>${s}</span>`).join('');
 
@@ -259,22 +293,43 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
 let mx=-999,my=-999;
 
-/* work cards flow from right to left in an endless loop; they wait while someone reads, swipes or uses the arrows */
+/* work cards ride on a slowly turning 3D ring, from right to left; it waits while someone reads, swipes or uses the arrows */
 let showCard;
 {
-  const box=document.getElementById('jobs'),own=[...box.children];
+  const box=document.getElementById('jobs'),own=[...box.children],N=own.length,pips=document.getElementById('pips');
+  pips.innerHTML='<i></i>'.repeat(N);
   if(calm)box.classList.add('still');
-  else for(const c of own){ /* a second set makes the loop seamless */
-    const d=c.cloneNode(true);d.removeAttribute('id');d.setAttribute('aria-hidden','true');
-    d.querySelectorAll('a').forEach(a=>a.tabIndex=-1);box.append(d);
+  else{ /* a copy on each side makes the ring endless */
+    const copy=()=>own.map(c=>{
+      const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.firstElementChild.removeAttribute('id');
+      d.querySelectorAll('a').forEach(a=>a.tabIndex=-1);return d;
+    });
+    box.prepend(...copy());box.append(...copy());
   }
-  const SPEED=40; /* pixels per second */
-  const step=()=>own[1].offsetLeft-own[0].offsetLeft,loop=()=>step()*own.length;
-  let pos=0,goal=null,hover=false,keys=false,seen=false,wait=0,before=0;
+  const all=[...box.children],SPEED=38,TURN=.4,DEPTH=1500; /* pixels per second, angle between cards, distance of the viewer */
+  let W=1,L=1,zero=0,pos=0,goal=null,hover=false,keys=false,seen=false,wait=0,before=0;
+  const size=()=>{
+    const at=(pos-zero)/W;
+    W=own[1].offsetLeft-own[0].offsetLeft;L=W*N;zero=own[0].offsetLeft+own[0].offsetWidth/2-box.clientWidth/2;
+    pos=zero+at*W;goal=null;if(!calm)box.scrollLeft=pos;
+  };
   const hold=ms=>{wait=Math.max(wait,performance.now()+ms)};
+  const draw=()=>{
+    const R=W/TURN,mid=(pos-zero)/W;
+    all.forEach((el,i)=>{
+      const d=i-N-mid,a=d*TURN,far=Math.abs(d);
+      if(far>2.6){el.style.visibility='hidden';return}
+      const x=d*W,near=Math.max(0,1-far);
+      el.style.visibility='';el.style.opacity=far<1.9?1:Math.max(0,(2.6-far)/.7);
+      el.style.zIndex=20-Math.round(far*4);
+      el.style.transform=`translateX(${-x}px) perspective(${DEPTH}px) translate3d(${Math.sin(a)*R}px,0,${(Math.cos(a)-1)*R}px) rotateY(${a}rad)`;
+      el.style.setProperty('--near',near.toFixed(3));el.style.setProperty('--d',Math.max(-2,Math.min(2,d)).toFixed(3));
+    });
+  };
+  const mark=()=>{const n=((Math.round((pos-zero)/W)%N)+N)%N;[...pips.children].forEach((p,i)=>p.classList.toggle('on',i===n))};
   box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
   box.addEventListener('pointerleave',()=>{hover=false});
-  box.addEventListener('focusin',e=>{keys=e.target.matches(':focus-visible')});
+  box.addEventListener('focusin',e=>{keys=e.target.matches(':focus-visible');if(keys)showCard(e.target.closest('.job'),0)});
   box.addEventListener('focusout',()=>{keys=false});
   for(const t of['touchstart','touchmove','touchend','wheel'])box.addEventListener(t,e=>{
     if(t==='wheel'&&Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
@@ -282,28 +337,33 @@ let showCard;
   },{passive:true});
   new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting}).observe(box);
   const go=dir=>{
-    if(calm){box.scrollBy({left:dir*step()});return}
-    const w=step(),from=goal??pos;
-    goal=dir>0?(Math.floor(from/w+.02)+1)*w:(Math.ceil(from/w-.02)-1)*w;
-    if(goal<0){pos+=loop();goal+=loop()}
-    hold(3000);
+    if(calm){box.scrollBy({left:dir*W});return}
+    const at=((goal??pos)-zero)/W;
+    goal=zero+W*(dir>0?Math.floor(at+.3)+1:Math.ceil(at-.3)-1);
+    hold(3500);
   };
   document.getElementById('jobs-prev').addEventListener('click',()=>go(-1));
   document.getElementById('jobs-next').addEventListener('click',()=>go(1));
-  showCard=(card,ms)=>{goal=null;pos=box.scrollLeft=card.offsetLeft-own[0].offsetLeft;hold(ms)};
+  showCard=(card,ms)=>{
+    const i=own.indexOf(card.parentElement);if(i<0)return;
+    goal=null;pos=zero+i*W;box.scrollLeft=pos;hold(ms);if(!calm)draw();
+  };
   const flow=t=>{
     const dt=Math.min(50,t-before);before=t;
     if(seen){
-      if(Math.abs(box.scrollLeft-pos)>1.5&&goal===null)pos=box.scrollLeft; /* moved by hand */
-      if(goal!==null){pos+=(goal-pos)*(1-Math.exp(-dt/110));if(Math.abs(goal-pos)<.5){pos=goal;goal=null}}
+      if(goal===null&&Math.abs(box.scrollLeft-pos)>1.5)pos=box.scrollLeft; /* moved by hand */
+      if(goal!==null){pos+=(goal-pos)*(1-Math.exp(-dt/150));if(Math.abs(goal-pos)<.5){pos=goal;goal=null}}
       else if(!hover&&!keys&&t>wait)pos+=SPEED*dt/1000;
-      const L=loop();
-      if(pos>=L){pos-=L;if(goal!==null)goal-=L}
+      const turn=pos>=zero+L?-L:pos<zero-.5?L:0;
+      if(turn){pos+=turn;if(goal!==null)goal+=turn}
       if(Math.abs(box.scrollLeft-pos)>.01)box.scrollLeft=pos;
+      draw();mark();
     }
     requestAnimationFrame(flow);
   };
-  if(!calm)requestAnimationFrame(flow);
+  size();new ResizeObserver(size).observe(box);
+  if(calm){box.addEventListener('scroll',()=>{pos=Math.max(zero,box.scrollLeft);mark()},{passive:true});mark()}
+  else{draw();requestAnimationFrame(flow)}
 }
 
 /* the padlock opens, then lights up the project it leads to */
