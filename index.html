@@ -129,8 +129,15 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 
 <style>
 #work{background:linear-gradient(180deg,var(--deep),var(--em) 40%,var(--deep))}
-.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:32px;perspective:900px}
-.job{padding:28px}
+.workhead{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.workhead .lead{margin:0}
+.flow{display:flex;gap:10px}
+.flow button{width:46px;height:46px;border-radius:50%;border:1.5px solid #b8892e99;background:#fffdf7;color:var(--gold2);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.flow button:hover{background:var(--gold);color:#fff}
+.jobs{position:relative;display:flex;gap:20px;margin:-20px calc(-1*clamp(16px,4vw,40px)) -70px;padding:52px clamp(16px,4vw,40px) 70px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 28px calc(100% - 28px),#0000);mask:linear-gradient(90deg,#0000,#000 28px calc(100% - 28px),#0000)}
+.jobs::-webkit-scrollbar{display:none}
+.jobs.unlock,.jobs.still{-webkit-mask:none;mask:none}
+.job{flex:0 0 min(380px,84vw);padding:28px}
 .job .org{color:var(--rose);font-weight:700;font-size:14px;margin-bottom:8px}
 .job h3{margin-bottom:12px;font-size:24px}
 .job p{color:#201b13dd}
@@ -149,8 +156,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .job .go a{color:var(--gold2);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
 </style>
 <section id="work"><div class="wrap">
-  <h2>Work and projects</h2>
-  <p class="lead">Teaching, building learning materials and writing code.</p>
+  <div class="workhead">
+    <div><h2>Work and projects</h2>
+    <p class="lead">Teaching, building learning materials and writing code.</p></div>
+    <div class="flow">
+      <button type="button" id="jobs-prev" aria-label="Previous card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" id="jobs-next" aria-label="Next card"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
   <div class="jobs" id="jobs"></div>
 </div></section>
 
@@ -246,6 +259,53 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
 let mx=-999,my=-999;
 
+/* work cards flow from right to left in an endless loop; they wait while someone reads, swipes or uses the arrows */
+let showCard;
+{
+  const box=document.getElementById('jobs'),own=[...box.children];
+  if(calm)box.classList.add('still');
+  else for(const c of own){ /* a second set makes the loop seamless */
+    const d=c.cloneNode(true);d.removeAttribute('id');d.setAttribute('aria-hidden','true');
+    d.querySelectorAll('a').forEach(a=>a.tabIndex=-1);box.append(d);
+  }
+  const SPEED=40; /* pixels per second */
+  const step=()=>own[1].offsetLeft-own[0].offsetLeft,loop=()=>step()*own.length;
+  let pos=0,goal=null,hover=false,keys=false,seen=false,wait=0,before=0;
+  const hold=ms=>{wait=Math.max(wait,performance.now()+ms)};
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+  box.addEventListener('pointerleave',()=>{hover=false});
+  box.addEventListener('focusin',e=>{keys=e.target.matches(':focus-visible')});
+  box.addEventListener('focusout',()=>{keys=false});
+  for(const t of['touchstart','touchmove','touchend','wheel'])box.addEventListener(t,e=>{
+    if(t==='wheel'&&Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+    goal=null;hold(2500);
+  },{passive:true});
+  new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting}).observe(box);
+  const go=dir=>{
+    if(calm){box.scrollBy({left:dir*step()});return}
+    const w=step(),from=goal??pos;
+    goal=dir>0?(Math.floor(from/w+.02)+1)*w:(Math.ceil(from/w-.02)-1)*w;
+    if(goal<0){pos+=loop();goal+=loop()}
+    hold(3000);
+  };
+  document.getElementById('jobs-prev').addEventListener('click',()=>go(-1));
+  document.getElementById('jobs-next').addEventListener('click',()=>go(1));
+  showCard=(card,ms)=>{goal=null;pos=box.scrollLeft=card.offsetLeft-own[0].offsetLeft;hold(ms)};
+  const flow=t=>{
+    const dt=Math.min(50,t-before);before=t;
+    if(seen){
+      if(Math.abs(box.scrollLeft-pos)>1.5&&goal===null)pos=box.scrollLeft; /* moved by hand */
+      if(goal!==null){pos+=(goal-pos)*(1-Math.exp(-dt/110));if(Math.abs(goal-pos)<.5){pos=goal;goal=null}}
+      else if(!hover&&!keys&&t>wait)pos+=SPEED*dt/1000;
+      const L=loop();
+      if(pos>=L){pos-=L;if(goal!==null)goal-=L}
+      if(Math.abs(box.scrollLeft-pos)>.01)box.scrollLeft=pos;
+    }
+    requestAnimationFrame(flow);
+  };
+  if(!calm)requestAnimationFrame(flow);
+}
+
 /* the padlock opens, then lights up the project it leads to */
 {
   const box=document.getElementById('jobs'),card=document.getElementById('password-checker');let off;
@@ -253,6 +313,7 @@ let mx=-999,my=-999;
     e.preventDefault();clearTimeout(off);box.classList.remove('unlock');card.classList.remove('lit');
     const s=document.getElementById('shackle');s.style.transformOrigin='122px 62px';s.style.transform='translateY(-22px) rotate(-8deg)';
     setTimeout(()=>{
+      showCard(card,5000);
       card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:innerHeight>card.offsetHeight+130?'center':'start'});
       history.replaceState(null,'','#password-checker');
     },300);
