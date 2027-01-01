@@ -135,22 +135,24 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .jobs{position:relative;display:flex;gap:26px;padding:44px 0 76px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .jobs::-webkit-scrollbar{display:none}
 .jobs.still{padding-inline:clamp(16px,4vw,40px)}
-.slot{--near:0;--d:0;position:relative;flex:0 0 min(390px,82vw);display:flex;will-change:transform}
+.slot{--near:0;--d:0;position:relative;flex:0 0 min(330px,78vw);display:flex;will-change:transform}
 .slot::after{content:"";position:absolute;left:6%;right:6%;bottom:-44px;height:34px;border-radius:50%;background:radial-gradient(closest-side,#5a3f1052,#5a3f1000);opacity:calc(.35 + .65*var(--near))}
 .job{width:100%;display:flex;flex-direction:column;overflow:clip;border-radius:26px;background:linear-gradient(170deg,#fffefb,#fbf4e4);border-color:#b8892e40;box-shadow:0 18px 44px #6b4a1226}
 .slot::before{content:"";position:absolute;z-index:2;inset:0;border-radius:26px;border:2px solid var(--gold);opacity:var(--near);pointer-events:none}
-.cover{position:relative;height:156px;flex:none;overflow:clip;background:radial-gradient(130% 120% at 22% 0,var(--c1),var(--c2) 72%)}
+.cover{position:relative;flex:1 0 128px;max-height:186px;overflow:clip;background:radial-gradient(130% 120% at 22% 0,var(--c1),var(--c2) 72%)}
 .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff38 1.2px,#0000 1.6px) 0 0/18px 18px;-webkit-mask:linear-gradient(115deg,#000,#0000 62%);mask:linear-gradient(115deg,#000,#0000 62%)}
 .cover::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,#fff0 44%,#ffffff47 50%,#fff0 56%);transform:translateX(calc(var(--d)*46%))}
 .cover svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateX(calc(var(--d)*-44px)) scale(calc(.84 + .2*var(--near)));animation:bob 4.5s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -6px;rotate:-2deg}}
-.info{display:flex;flex-direction:column;flex:1;padding:20px 26px 24px}
-.info>p:not(.go){margin:0;font-size:15.5px;line-height:1.55}
-.job .org{color:var(--rose);font-weight:700;font-size:14px;margin-bottom:8px}
-.job h3{margin-bottom:10px;font-size:25px;font-weight:700}
+.info{display:flex;flex-direction:column;flex:1 0 auto;padding:16px 22px 20px}
+.info>p:not(.go){margin:0;font-size:14.5px;line-height:1.5}
+.job .org{color:var(--rose);font-weight:700;font-size:13px;margin-bottom:5px}
+.job h3{margin-bottom:8px;font-size:21px;font-weight:700}
 .job p{color:#201b13dd}
-.job ul{margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
-.job li{margin-bottom:4px}
+.job ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:14px;line-height:1.5}
+.job li{margin-bottom:3px}
+.job .tags{gap:6px;margin-top:12px}
+.job .tags span{font-size:12px;padding:3px 10px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .tags span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid #b8892e55;color:var(--gold2);transition:background .2s,color .2s,transform .2s}
 .tags span:hover{background:var(--gold);color:#fff;transform:translateY(-2px)}
@@ -160,7 +162,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .lit::before{content:"🔓 Unlocked";position:absolute;z-index:3;top:0;right:0;padding:4px 16px;border-radius:0 0 0 14px;background:var(--gold);color:#fff;font-weight:700;font-size:14px;line-height:24px}
 @keyframes unlocked{50%{box-shadow:0 0 0 7px #b8892e88,0 18px 80px #b8892ecc}}
 @media(prefers-reduced-motion:reduce){.jobs.unlock .lit{animation:none;scale:none}}
-.job .go{display:flex;flex-wrap:wrap;gap:10px;margin:auto 0 0;padding-top:18px}
+.job .go{display:flex;flex-wrap:wrap;gap:10px;margin:auto 0 0;padding-top:14px}
 .job .go a{min-height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;text-decoration:none;background:linear-gradient(135deg,#f3dfa8,#d4a84c);color:#2a1d05;transition:box-shadow .2s,transform .2s}
 .job .go a+a{background:none;box-shadow:inset 0 0 0 1.5px #b8892e99;color:var(--gold2)}
 .job .go a:hover{transform:translateY(-2px);box-shadow:0 8px 20px #b8892e66}
@@ -197,6 +199,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .more h3{margin-bottom:12px;color:var(--gold2)}
 .more ul{margin:0;padding-left:18px;color:var(--mute)}
 .more li{margin-bottom:6px}
+#skills h4{margin:16px 0 8px;font-size:14px;color:var(--mute)}
+#skills h4:first-child{margin-top:0}
+#skills .tags{margin:0}
 </style>
 <section id="results"><div class="wrap">
   <h2>Results and achievements</h2>
@@ -205,11 +210,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
     <div class="fig tilt"><b data-n="1540">1540</b><span>SAT score</span></div>
     <div class="fig tilt"><b data-n="7.5">7.5</b><span>IELTS band</span></div>
     <div class="fig tilt"><b>4th</b><span>place at the Andijan regional olympiad</span></div>
-    <div class="fig tilt"><b>3×</b><span>Best Debater award</span></div>
   </div>
   <div class="more">
-    <div><h3>Debate and leadership</h3><ul><li>Finalist, Leaders of Tomorrow exchange program</li><li>Ibrat Debate, four times</li><li>Best Debater, three times</li><li>Leader of the Zakovat club</li><li>Model UN: ISMUN (ECOSOC), NamPSMUN, MYCS-1DAY</li></ul></div>
-    <div><h3>Skills and tools</h3><div class="tags" id="skills"></div></div>
+    <div><h3>Debate and leadership</h3><ul><li>Finalist, Leaders of Tomorrow exchange program</li><li>Ibrat Debate, four times</li><li>Leader of the Zakovat club</li><li>Model UN: ISMUN (ECOSOC), NamPSMUN, MYCS-1DAY</li></ul></div>
+    <div><h3>Skills and tools</h3><div id="skills"></div></div>
   </div>
 </div></section>
 
@@ -259,6 +263,7 @@ footer{position:relative;z-index:1;padding:28px 0 44px;color:var(--mute);font-si
     <div class="ways">
       <a class="mag gold" href="mailto:mabdumalikov111@gmail.com"><span>mabdumalikov111@gmail.com<small>Email</small></span></a>
       <a class="mag line" href="https://t.me/mabdumalikov"><span>t.me/mabdumalikov<small>Telegram</small></span></a>
+      <a class="mag line" href="https://www.instagram.com/abdumalikov.mf/" target="_blank" rel="noopener"><span>@abdumalikov.mf<small>Instagram</small></span></a>
     </div>
   </div>
 </div></section>
@@ -270,7 +275,7 @@ const jobs=[
  {org:"Telegram bot",t:"Puldosh",d:"A money tracker inside Telegram, in Uzbek, Russian and English. Write or say what you spent, and it keeps count.",l:["Understands plain words and voice messages","Daily, weekly and monthly reports","Spending limits that show how much is left","Built with the help of AI tools"],tags:["JavaScript","Telegram","Cloudflare"],links:[["Try it","https://t.me/puldoshbot"]]},
  {org:"Satashkent",t:"SAT math teacher",d:"I teach SAT math concepts and test strategy, and help each student find and fix their weak spots.",l:["Explaining hard topics in simple steps","Building problem-solving strategies","Making SAT practice materials in LaTeX"],links:[["Website","https://satashkent.uz"],["SAT platform","https://1600.satashkent.uz"]]},
  {org:"Education project",t:"SAT practice materials in LaTeX",d:"Professionally typeset SAT practice tests and exercises. I worked as a LaTeX developer and former team lead.",l:["Writing and formatting SAT questions","Reusable question templates","Math expressions and diagrams"],tags:["LaTeX","Overleaf"]},
- {org:"Lucid Vision",t:"IELTS mentor",d:"For about two months I mentored students preparing for IELTS and helped them build their English skills.",l:["One-on-one mentoring sessions","Exam skills and practice"]}
+ {org:"Edu Academy and Lucid Vision",t:"IELTS and English mentor",d:"I mentored students in IELTS and general English at Edu Academy for 6 months, and in IELTS at Lucid Vision for about two months.",l:["One-on-one mentoring sessions","Exam skills and practice"],tags:["IELTS","General English"]}
 ];
 /* 3D pictures: each shape is stacked in a dark colour behind its bright face, so it looks thick */
 const thick=(shape,side,n=11)=>Array.from({length:n},(_,i)=>`<g transform="translate(${(n-i)*.7} ${(n-i)*.9})" fill="${side}" stroke="${side}">${shape('inherit')}</g>`).join('');
@@ -286,8 +291,13 @@ const art=[
  {c:['#3f9a8b','#0e3b35'],g:solid(fill('M104 50h48a11 11 0 0 1 11 11v28a11 11 0 0 1-11 11h-4v13l-15-13h-29a11 11 0 0 1-11-11V61a11 11 0 0 1 11-11z'),'#7d5713',gold)+solid(fill('M47 18h60a12 12 0 0 1 12 12v32a12 12 0 0 1-12 12H74L58 89V74H47a12 12 0 0 1-12-12V30a12 12 0 0 1 12-12z'),'#0a2a26',ivory)+'<text x="77" y="56" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="#0e3b35">Aa</text>'}
 ];
 document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<div class="slot"><article class="job tilt"${j.id?` id="${j.id}"`:''}><div class="cover" style="--c1:${art[i].c[0]};--c2:${art[i].c[1]}"><svg viewBox="0 0 200 130" aria-hidden="true"><g>${art[i].g}</g></svg></div><div class="info"><div class="org">${j.org}</div><h3>${j.t}</h3><p>${j.d}</p><ul>${j.l.map(x=>`<li>${x}</li>`).join('')}</ul>${j.tags?`<div class="tags">${j.tags.map(x=>`<span>${x}</span>`).join('')}</div>`:''}${j.links?`<p class="go">${j.links.map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x} ↗</a>`).join('')}</p>`:''}</div></article></div>`).join('');
-const skills=["C++","Algorithmic problem solving","Python","LaTeX","Overleaf","Cybersecurity","SAT mathematics","Teaching","Content development","Public speaking","Critical thinking","Teamwork","English (IELTS 7.5)"];
-document.getElementById('skills').innerHTML=skills.map(s=>`<span>${s}</span>`).join('');
+const skills=[
+ ["AI",["Building projects with AI","Prompt writing","Claude","ChatGPT"]],
+ ["Programming and security",["C++","Python","JavaScript","HTML and CSS","Algorithmic problem solving","Cybersecurity","Telegram bots","GitHub","Cloudflare"]],
+ ["Teaching and content",["SAT mathematics","Teaching","Mentoring","Content development","LaTeX","Overleaf","English (IELTS 7.5)"]],
+ ["People",["Public speaking","Debate","Leadership","Critical thinking","Teamwork"]]
+];
+document.getElementById('skills').innerHTML=skills.map(([g,l])=>`<h4>${g}</h4><div class="tags">${l.map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
 
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
